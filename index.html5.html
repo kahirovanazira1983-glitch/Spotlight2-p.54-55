@@ -1,0 +1,1104 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Spotlight 2 • Module 2 • Unit 6b: Party & Likes! (стр. 54–55)</title>
+<style>
+  :root {
+    --bg-grad: linear-gradient(135deg, #FF477E 0%, #FF9F1C 35%, #FFBF69 65%, #2EC4B6 100%);
+    --primary: #FF3366;
+    --secondary: #20A4F3;
+    --accent: #FFBE0B;
+    --success: #06D6A0;
+    --purple: #8338EC;
+    --dark: #1D1E2C;
+    --shadow: 0 12px 28px rgba(0,0,0,0.2);
+  }
+  * { box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+  body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg-grad);
+    background-attachment: fixed;
+    min-height: 100vh;
+    color: var(--dark);
+  }
+  .container {
+    max-width: 980px;
+    margin: 0 auto;
+    padding: 16px;
+  }
+  header {
+    background: #FFFFFF;
+    border-radius: 26px;
+    padding: 16px 22px;
+    box-shadow: var(--shadow);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    border: 5px solid var(--accent);
+    margin-bottom: 20px;
+  }
+  .brand h1 {
+    margin: 0;
+    font-size: 1.5rem;
+    background: linear-gradient(90deg, #FF3366, #8338EC);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .brand p {
+    margin: 4px 0 0;
+    font-size: 0.95rem;
+    color: #20A4F3;
+    font-weight: 700;
+  }
+  .controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+  }
+  .star-badge {
+    background: linear-gradient(135deg, #FFBE0B, #FB5607);
+    color: #fff;
+    font-weight: 900;
+    font-size: 1.15rem;
+    padding: 8px 16px;
+    border-radius: 50px;
+    box-shadow: 0 4px 12px rgba(251,86,7,0.4);
+  }
+  .btn {
+    border: none;
+    border-radius: 16px;
+    padding: 10px 15px;
+    font-weight: 800;
+    font-size: 0.92rem;
+    cursor: pointer;
+    transition: transform 0.15s, box-shadow 0.15s;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    box-shadow: 0 4px 0 rgba(0,0,0,0.18);
+  }
+  .btn:active { transform: translateY(3px); box-shadow: none; }
+  .btn-music { background: #8338EC; color: #fff; }
+  .btn-music.off { background: #6C757D; }
+  .btn-cheat { background: #20A4F3; color: #fff; }
+  .btn-cert { background: #06D6A0; color: #1D1E2C; }
+  .btn-home { background: #FF3366; color: #fff; }
+  .btn-primary { background: linear-gradient(135deg, #FF3366, #FF6B6B); color: #fff; font-size: 1.05rem; padding: 12px 22px; }
+  .btn-secondary { background: #20A4F3; color: #fff; }
+  .btn-audio { background: #FFBE0B; color: #1D1E2C; }
+
+  .menu-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(265px, 1fr));
+    gap: 18px;
+  }
+  .game-card {
+    background: #FFFFFF;
+    border-radius: 26px;
+    padding: 22px;
+    text-align: center;
+    box-shadow: var(--shadow);
+    border: 5px solid transparent;
+    transition: transform 0.2s;
+    cursor: pointer;
+    position: relative;
+  }
+  .game-card:hover { transform: translateY(-6px) scale(1.01); }
+  .game-card:nth-child(1) { border-color: #FF3366; background: linear-gradient(180deg, #FFF 70%, #FFF0F3 100%); }
+  .game-card:nth-child(2) { border-color: #FFBE0B; background: linear-gradient(180deg, #FFF 70%, #FFFBEB 100%); }
+  .game-card:nth-child(3) { border-color: #06D6A0; background: linear-gradient(180deg, #FFF 70%, #ECFDF5 100%); }
+  .game-card:nth-child(4) { border-color: #20A4F3; background: linear-gradient(180deg, #FFF 70%, #EFF6FF 100%); }
+  .game-card:nth-child(5) { border-color: #8338EC; background: linear-gradient(180deg, #FFF 70%, #F5F3FF 100%); }
+  .game-icon { font-size: 3.6rem; margin-bottom: 8px; }
+  .game-card h3 { margin: 6px 0; font-size: 1.25rem; color: var(--dark); }
+  .game-card p { margin: 0 0 14px; font-size: 0.92rem; color: #4A5568; }
+  .game-reward {
+    display: inline-block;
+    background: #FFBE0B;
+    color: #1D1E2C;
+    font-weight: 800;
+    padding: 5px 14px;
+    border-radius: 14px;
+    font-size: 0.88rem;
+  }
+
+  .panel {
+    background: #FFFFFF;
+    border-radius: 28px;
+    padding: 24px;
+    box-shadow: var(--shadow);
+    border: 5px solid #20A4F3;
+    display: none;
+  }
+  .panel.active { display: block; animation: popIn 0.3s ease; }
+  @keyframes popIn {
+    from { opacity: 0; transform: scale(0.95); }
+    to { opacity: 1; transform: scale(1); }
+  }
+  .panel-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 3px dashed #CBD5E1;
+    padding-bottom: 12px;
+    margin-bottom: 18px;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .panel-header h2 { margin: 0; color: #8338EC; font-size: 1.4rem; }
+
+  /* Game 1: I like / I don't like */
+  .like-stage {
+    background: linear-gradient(135deg, #FFF9DB, #E7F5FF);
+    border: 4px solid #FFBE0B;
+    border-radius: 22px;
+    padding: 20px;
+    text-align: center;
+    margin-bottom: 16px;
+  }
+  .big-food { font-size: 4.5rem; display: block; margin-bottom: 6px; }
+  .big-word { font-size: 1.5rem; font-weight: 900; color: var(--dark); }
+  .like-btns {
+    display: flex;
+    justify-content: center;
+    gap: 16px;
+    flex-wrap: wrap;
+    margin-top: 16px;
+  }
+  .btn-like {
+    background: #06D6A0;
+    color: #1D1E2C;
+    font-size: 1.15rem;
+    padding: 14px 24px;
+    border-radius: 18px;
+  }
+  .btn-dislike {
+    background: #FF3366;
+    color: #FFF;
+    font-size: 1.15rem;
+    padding: 14px 24px;
+    border-radius: 18px;
+  }
+
+  /* Game 2: Phonetics [tʃ] vs [k] */
+  .phonics-word-card {
+    background: #FFF3BF;
+    border: 4px dashed #F59F00;
+    border-radius: 22px;
+    padding: 18px;
+    text-align: center;
+    margin-bottom: 18px;
+  }
+  .baskets-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+  .basket {
+    border-radius: 22px;
+    padding: 18px;
+    text-align: center;
+    cursor: pointer;
+    transition: transform 0.2s;
+    border: 4px solid;
+  }
+  .basket:hover { transform: scale(1.02); }
+  .basket-ch { background: #F3F0FF; border-color: #8338EC; }
+  .basket-k { background: #E6FCF5; border-color: #0CA678; }
+  .sound-symbol { font-size: 2.2rem; font-weight: 900; margin-bottom: 6px; }
+  .sorted-tags {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 6px;
+    margin-top: 10px;
+    min-height: 36px;
+  }
+  .tag-pill {
+    background: #FFF;
+    padding: 4px 10px;
+    border-radius: 12px;
+    font-weight: 700;
+    font-size: 0.9rem;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+  }
+
+  /* Game 3: Postcard Maker */
+  .postcard-layout {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 18px;
+    align-items: start;
+  }
+  .postcard-preview {
+    background: linear-gradient(135deg, #FFF0F6 0%, #FFF9DB 100%);
+    border: 6px double #FF3366;
+    border-radius: 22px;
+    padding: 22px;
+    min-height: 250px;
+    box-shadow: 0 8px 20px rgba(255,51,102,0.18);
+    position: relative;
+  }
+  .postcard-line {
+    font-size: 1.35rem;
+    font-weight: 800;
+    margin: 12px 0;
+    color: #8338EC;
+    border-bottom: 2px dashed #F783AC;
+    padding-bottom: 4px;
+  }
+  .name-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 8px 0 14px;
+  }
+  .name-chip {
+    background: #E7F5FF;
+    border: 2px solid #20A4F3;
+    border-radius: 12px;
+    padding: 6px 12px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .name-chip.active { background: #20A4F3; color: #FFF; }
+
+  /* Game 4: Song */
+  .song-lyrics {
+    background: #F8F0FC;
+    border: 3px dashed #AE3EC9;
+    border-radius: 20px;
+    padding: 18px;
+    font-size: 1.12rem;
+    line-height: 1.8;
+    text-align: center;
+    font-weight: 700;
+  }
+  .song-blank {
+    display: inline-block;
+    min-width: 105px;
+    padding: 2px 10px;
+    background: #FFF;
+    border-bottom: 3px solid #FF3366;
+    border-radius: 8px;
+    color: #FF3366;
+    font-weight: 900;
+  }
+  .word-bank {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    margin: 16px 0;
+  }
+  .chip {
+    background: #8338EC;
+    color: #fff;
+    padding: 10px 16px;
+    border-radius: 14px;
+    font-weight: 800;
+    cursor: pointer;
+    border: none;
+    box-shadow: 0 3px 0 #5F3DC4;
+    font-size: 1rem;
+  }
+  .chip.used { opacity: 0.35; pointer-events: none; }
+
+  /* Game 5: Does Lulu like...? */
+  .lulu-box {
+    background: #E6FCF5;
+    border: 4px solid #06D6A0;
+    border-radius: 22px;
+    padding: 20px;
+    text-align: center;
+  }
+  .dialogue-bubble {
+    background: #FFF;
+    border-radius: 18px;
+    padding: 14px 20px;
+    display: inline-block;
+    font-size: 1.25rem;
+    font-weight: 800;
+    color: #1D1E2C;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+    margin: 10px 0;
+  }
+
+  .feedback {
+    font-size: 1.12rem;
+    font-weight: 800;
+    text-align: center;
+    margin-top: 14px;
+    min-height: 28px;
+  }
+
+  /* Modals */
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.65);
+    display: none;
+    justify-content: center;
+    align-items: center;
+    padding: 16px;
+    z-index: 1000;
+  }
+  .modal-backdrop.open { display: flex; }
+  .modal-box {
+    background: #FFF;
+    border-radius: 28px;
+    max-width: 760px;
+    width: 100%;
+    max-height: 90vh;
+    overflow-y: auto;
+    padding: 24px;
+    border: 5px solid var(--accent);
+    box-shadow: 0 18px 45px rgba(0,0,0,0.35);
+  }
+  .cheat-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 10px 0 18px;
+  }
+  .cheat-table th, .cheat-table td {
+    border: 2px solid #E2E8F0;
+    padding: 8px 10px;
+    text-align: left;
+  }
+  .cheat-table th { background: #FFF3BF; }
+
+  .cert-frame {
+    border: 10px double #FF3366;
+    border-radius: 22px;
+    padding: 28px;
+    text-align: center;
+    background: radial-gradient(circle, #FFFFFF 0%, #FFF0F6 100%);
+  }
+  .cert-title {
+    font-size: 2.1rem;
+    font-weight: 900;
+    color: #FF3366;
+    margin: 0 0 6px;
+  }
+  .cert-name-input {
+    font-size: 1.45rem;
+    font-weight: 900;
+    text-align: center;
+    border: none;
+    border-bottom: 3px dashed #8338EC;
+    background: transparent;
+    color: #1D1E2C;
+    padding: 4px 12px;
+    margin: 10px 0;
+    width: 85%;
+    max-width: 380px;
+  }
+  .progress-bar-wrap {
+    background: #E2E8F0;
+    border-radius: 20px;
+    height: 18px;
+    overflow: hidden;
+    margin: 8px 0;
+  }
+  .progress-bar-fill {
+    background: linear-gradient(90deg, #FF3366, #FFBE0B, #06D6A0);
+    height: 100%;
+    width: 0%;
+    transition: width 0.4s;
+  }
+
+  @media print {
+    body * { visibility: hidden; }
+    #certPrintArea, #certPrintArea * { visibility: visible; }
+    #certPrintArea {
+      position: fixed;
+      left: 0;
+      top: 0;
+      width: 100%;
+    }
+    .no-print { display: none !important; }
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <header>
+    <div class="brand">
+      <h1>🎉 Spotlight 2 • Unit 6b: Party & Likes!</h1>
+      <p>Интерактивные игры (стр. 54–55) • Музыка + Озвучка + Шпаргалка</p>
+    </div>
+    <div class="controls">
+      <div class="star-badge">⭐ <span id="starCount">0</span> / <span id="targetStarsLabel">150</span></div>
+      <button class="btn btn-music off" id="musicBtn" onclick="toggleMusic()">🎵 Музыка: Выкл</button>
+      <button class="btn btn-cheat" onclick="openModal('cheatModal')">📖 Шпаргалка</button>
+      <button class="btn btn-cert" onclick="openCertModal()">🏆 Сертификат</button>
+    </div>
+  </header>
+
+  <!-- Главное меню -->
+  <div id="menuView">
+    <div class="menu-grid">
+      <div class="game-card" onclick="startGame(1)">
+        <div class="game-icon">🍟</div>
+        <h3>1. Люблю — Не люблю</h3>
+        <p>Послушай героя и выбери: «I like...» или «I don't like...» (Упр. 1)</p>
+        <span class="game-reward">+50 ⭐</span>
+      </div>
+      <div class="game-card" onclick="startGame(2)">
+        <div class="game-icon">🧀</div>
+        <h3>2. Звуки [tʃ] или [k]?</h3>
+        <p>Разложи слова со страницы 54 в две звуковые корзинки (Упр. 2–3)</p>
+        <span class="game-reward">+60 ⭐</span>
+      </div>
+      <div class="game-card" onclick="startGame(3)">
+        <div class="game-icon">💌</div>
+        <h3>3. Открытка другу</h3>
+        <p>Сделай яркую открытку на день рождения и озвучь её (Упр. 4)</p>
+        <span class="game-reward">+40 ⭐</span>
+      </div>
+      <div class="game-card" onclick="startGame(4)">
+        <div class="game-icon">🎈</div>
+        <h3>4. Весёлая вечеринка</h3>
+        <p>Спой песенку и вставь пропущенные угощения (Упр. 5)</p>
+        <span class="game-reward">+50 ⭐</span>
+      </div>
+      <div class="game-card" onclick="startGame(5)">
+        <div class="game-icon">👧</div>
+        <h3>5. Что любит Лулу?</h3>
+        <p>Ответь на вопросы: «Yes, she does» или «No, she doesn't» (Упр. 6)</p>
+        <span class="game-reward">+50 ⭐</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ИГРА 1: I like / I don't like -->
+  <div id="game1" class="panel">
+    <div class="panel-header">
+      <h2>🍟 Игра 1: «I like...» или «I don't like...» (Упр. 1)</h2>
+      <button class="btn btn-home" onclick="goHome()">🏠 В меню</button>
+    </div>
+    <p style="font-size:1.05rem;">Нажми <b>«Послушать фразу»</b>, внимательно послушай, нравится ли угощение герою, и нажми нужную кнопку!</p>
+    <div class="like-stage">
+      <div style="margin-bottom:10px;">
+        <button class="btn btn-audio" style="font-size:1.1rem;" onclick="playG1Phrase()">🔊 Послушать фразу (<span id="g1Step">1</span>/5)</button>
+        <button class="btn btn-secondary" onclick="playG1PhraseSlow()">🐢 Медленно</button>
+      </div>
+      <span class="big-food" id="g1Emoji">🍟</span>
+      <div class="big-word" id="g1Word">chips</div>
+      <div class="like-btns">
+        <button class="btn btn-like" onclick="answerG1(true)">😋 I like ... (Люблю)</button>
+        <button class="btn btn-dislike" onclick="answerG1(false)">🙅 I don't like ... (Не люблю)</button>
+      </div>
+    </div>
+    <div class="feedback" id="g1Feedback"></div>
+  </div>
+
+  <!-- ИГРА 2: Звуки [tʃ] или [k] -->
+  <div id="game2" class="panel">
+    <div class="panel-header">
+      <h2>🧀 Игра 2: Звуки [tʃ] (ч) или [k] (к)? (Упр. 2–3)</h2>
+      <button class="btn btn-home" onclick="goHome()">🏠 В меню</button>
+    </div>
+    <p>Послушай слово из упражнения 3 (стр. 54) и отправь его в корзинку со звуком <b>[tʃ]</b> или <b>[k]</b>!</p>
+    <div class="phonics-word-card" id="g2Card">
+      <span id="g2Emoji" style="font-size:3.8rem;">🪑</span>
+      <div id="g2Word" style="font-size:1.7rem; font-weight:900; margin:6px 0;">chair</div>
+      <button class="btn btn-audio" onclick="speakG2Current()">🔊 Послушать слово</button>
+    </div>
+    <div class="baskets-grid">
+      <div class="basket basket-ch" onclick="sortPhonics('ch')">
+        <div class="sound-symbol" style="color:#8338EC;">[tʃ] — звук «ч»</div>
+        <div>Как в слове <b>ch</b>ocolate</div>
+        <div class="sorted-tags" id="tags-ch"></div>
+      </div>
+      <div class="basket basket-k" onclick="sortPhonics('k')">
+        <div class="sound-symbol" style="color:#0CA678;">[k] — звук «к»</div>
+        <div>Как в слове <b>c</b>ake</div>
+        <div class="sorted-tags" id="tags-k"></div>
+      </div>
+    </div>
+    <div class="feedback" id="g2Feedback"></div>
+  </div>
+
+  <!-- ИГРА 3: Открытка другу -->
+  <div id="game3" class="panel">
+    <div class="panel-header">
+      <h2>💌 Игра 3: Поздравительная открытка (Упр. 4)</h2>
+      <button class="btn btn-home" onclick="goHome()">🏠 В меню</button>
+    </div>
+    <div class="postcard-layout">
+      <div>
+        <p style="font-weight:700; margin-top:0;">1. Выбери имя друга (Girls / Boys со стр. 55):</p>
+        <div class="name-chips" id="friendChips"></div>
+        <p style="font-weight:700;">2. Выбери украшение для открытки:</p>
+        <div class="name-chips" id="decorChips">
+          <span class="name-chip active" onclick="setCardDecor('🎂🎈🎁', this)">🎂 Торт и шары</span>
+          <span class="name-chip" onclick="setCardDecor('🍕🍦🧁', this)">🍕 Вкусняшки</span>
+          <span class="name-chip" onclick="setCardDecor('🌟🎉🥳', this)">🥳 Салют</span>
+        </div>
+        <p style="font-weight:700;">3. Впиши своё имя (по-английски):</p>
+        <input type="text" id="senderInput" value="Sasha" oninput="updateCardPreview()" style="padding:10px 14px; border-radius:14px; border:2px solid #20A4F3; font-size:1.05rem; font-weight:700; width:100%;">
+        <div style="margin-top:14px; display:flex; gap:10px; flex-wrap:wrap;">
+          <button class="btn btn-audio" onclick="speakPostcard()">🔊 Озвучить открытку</button>
+          <button class="btn btn-primary" onclick="finishPostcard()">✨ Готово! (+40 ⭐)</button>
+        </div>
+      </div>
+      <div class="postcard-preview">
+        <div id="cardDecorShow" style="font-size:2.6rem; text-align:center;">🎂🎈🎁</div>
+        <div class="postcard-line">To: <span id="cardTo">Jane</span>,</div>
+        <div class="postcard-line" style="color:#FF3366; font-size:1.6rem; text-align:center;">Happy Birthday!</div>
+        <div class="postcard-line" style="text-align:right;">From: <span id="cardFrom">Sasha</span></div>
+      </div>
+    </div>
+    <div class="feedback" id="g3Feedback"></div>
+  </div>
+
+  <!-- ИГРА 4: Песенка вечеринки -->
+  <div id="game4" class="panel">
+    <div class="panel-header">
+      <h2>🎈 Игра 4: Песенка «Today there's a party!» (Упр. 5)</h2>
+      <button class="btn btn-home" onclick="goHome()">🏠 В меню</button>
+    </div>
+    <div style="text-align:center; margin-bottom:12px;">
+      <button class="btn btn-audio" onclick="playPartySong()">🎵 Включить весёлую мелодию и прочитать песню!</button>
+    </div>
+    <div class="song-lyrics">
+      Hurry, hurry, come and see!<br>
+      Today there's a party, just for me!<br>
+      With <span class="song-blank" id="sBlank0">___</span>, <span class="song-blank" id="sBlank1">___</span><br>
+      And <span class="song-blank" id="sBlank2">___</span> too!<br>
+      There's lots to eat for me and you!<br>
+      Pizza, <span class="song-blank" id="sBlank3">___</span> and <span class="song-blank" id="sBlank4">___</span>!<br>
+      And candles on a cake to make a wish!
+    </div>
+    <p style="text-align:center; font-weight:700;">Нажимай на слова по порядку, чтобы заполнить песенку:</p>
+    <div class="word-bank" id="g4Bank"></div>
+    <div style="text-align:center;">
+      <button class="btn btn-secondary" onclick="initGame4()">🔄 Сбросить</button>
+    </div>
+    <div class="feedback" id="g4Feedback"></div>
+  </div>
+
+  <!-- ИГРА 5: Что любит Лулу? -->
+  <div id="game5" class="panel">
+    <div class="panel-header">
+      <h2>👧 Игра 5: Угадай, что любит Лулу! (Упр. 6)</h2>
+      <button class="btn btn-home" onclick="goHome()">🏠 В меню</button>
+    </div>
+    <p>Вспомни урок (на дне рождения у Лулу был шоколадный торт, мороженое, пицца, апельсиновый сок). Ответь на вопрос про Лулу:</p>
+    <div class="lulu-box">
+      <span id="g5Emoji" style="font-size:4.2rem;">🎂</span><br>
+      <div class="dialogue-bubble" id="g5Question">Does she like chocolate cake?</div><br>
+      <button class="btn btn-audio" style="margin:8px 0;" onclick="speakG5Question()">🔊 Послушать вопрос</button>
+      <div class="like-btns">
+        <button class="btn btn-like" onclick="answerG5(true)">✅ Yes, she does.</button>
+        <button class="btn btn-dislike" onclick="answerG5(false)">❌ No, she doesn't.</button>
+      </div>
+    </div>
+    <div class="feedback" id="g5Feedback"></div>
+  </div>
+</div>
+
+<!-- ШПАРГАЛКА -->
+<div class="modal-backdrop" id="cheatModal">
+  <div class="modal-box">
+    <div style="display:flex; justify-content:space-between; align-items:center;">
+      <h2 style="margin:0; color:#8338EC;">📖 Шпаргалка на русском языке (стр. 54–55)</h2>
+      <button class="btn btn-home" onclick="closeModal('cheatModal')">✖ Закрыть</button>
+    </div>
+
+    <h3>1. Слова из урока (нажми 🔊, чтобы услышать)</h3>
+    <table class="cheat-table">
+      <thead>
+        <tr>
+          <th>Слово</th>
+          <th>Произношение</th>
+          <th>Перевод</th>
+          <th>Звук</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>🍟 <b>chips</b></td><td>[чипс]</td><td>картофель фри / чипсы</td><td><button class="btn btn-audio" onclick="speak('chips')">🔊</button></td></tr>
+        <tr><td>🍌 <b>bananas</b></td><td>[бэна́нэз]</td><td>бананы</td><td><button class="btn btn-audio" onclick="speak('bananas')">🔊</button></td></tr>
+        <tr><td>🍔 <b>burgers</b></td><td>[бё́гэрз]</td><td>бургеры</td><td><button class="btn btn-audio" onclick="speak('burgers')">🔊</button></td></tr>
+        <tr><td>🍪 <b>biscuits</b></td><td>[би́скитс]</td><td>печенье</td><td><button class="btn btn-audio" onclick="speak('biscuits')">🔊</button></td></tr>
+        <tr><td>🥪 <b>sandwiches</b></td><td>[сэ́ндвичиз]</td><td>бутерброды / сэндвичи</td><td><button class="btn btn-audio" onclick="speak('sandwiches')">🔊</button></td></tr>
+        <tr><td>🕯️ <b>candles</b></td><td>[кэ́ндлз]</td><td>свечи</td><td><button class="btn btn-audio" onclick="speak('candles')">🔊</button></td></tr>
+        <tr><td>🪑 <b>chair</b></td><td>[че́э]</td><td>стул</td><td><button class="btn btn-audio" onclick="speak('chair')">🔊</button></td></tr>
+        <tr><td>🧀 <b>cheese</b></td><td>[чиз]</td><td>сыр</td><td><button class="btn btn-audio" onclick="speak('cheese')">🔊</button></td></tr>
+      </tbody>
+    </table>
+
+    <h3>2. Правила чтения: [tʃ] или [k]?</h3>
+    <div style="background:#F3F0FF; padding:12px 16px; border-radius:16px; margin-bottom:14px;">
+      <p style="margin:4px 0;">🟣 Буквосочетание <b>ch</b> читается как русский звук <b>[ч] ([tʃ])</b>: <b>ch</b>ips, <b>ch</b>air, <b>ch</b>ocolate, <b>ch</b>eese.</p>
+      <p style="margin:4px 0;">🟢 Буква <b>c</b> перед гласными <b>a, o, u</b> читается как звук <b>[к] ([k])</b>: <b>c</b>ake, <b>c</b>andle.</p>
+    </div>
+
+    <h3>3. Как говорить о том, что нравится</h3>
+    <div style="background:#E6FCF5; padding:12px 16px; border-radius:16px;">
+      <p style="margin:4px 0;">👍 <b>I like chips.</b> — Я люблю картофель фри. <button class="btn btn-audio" onclick="speak('I like chips.')">🔊</button></p>
+      <p style="margin:4px 0;">👎 <b>I don't like bananas.</b> — Я не люблю бананы. <button class="btn btn-audio" onclick="speak('I do not like bananas.')">🔊</button></p>
+      <p style="margin:4px 0;">❓ <b>Does she like burgers?</b> — Она любит бургеры? <button class="btn btn-audio" onclick="speak('Does she like burgers?')">🔊</button></p>
+      <p style="margin:4px 0;">✅ <b>Yes, she does.</b> (Да, любит) / ❌ <b>No, she doesn't.</b> (Нет, не любит)</p>
+    </div>
+  </div>
+</div>
+
+<!-- СЕРТИФИКАТ -->
+<div class="modal-backdrop" id="certModal">
+  <div class="modal-box">
+    <div class="no-print" style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px; flex-wrap:wrap; gap:8px;">
+      <div>
+        <label style="font-weight:700;">Цель для сертификата: </label>
+        <select id="thresholdSelect" onchange="updateThreshold()" style="padding:6px 10px; border-radius:10px; font-weight:700;">
+          <option value="100">100 ⭐ (Старт)</option>
+          <option value="150" selected>150 ⭐ (Отличник)</option>
+          <option value="220">220 ⭐ (Супер-чемпион)</option>
+        </select>
+      </div>
+      <button class="btn btn-home" onclick="closeModal('certModal')">✖ Закрыть</button>
+    </div>
+
+    <div class="no-print">
+      <div class="progress-bar-wrap">
+        <div class="progress-bar-fill" id="certProgress"></div>
+      </div>
+      <p id="certStatusText" style="text-align:center; font-weight:800; margin-top:4px;"></p>
+    </div>
+
+    <div id="certPrintArea" class="cert-frame">
+      <div style="font-size:2rem;">🎈 🎂 🏆 🎉 🎈</div>
+      <div class="cert-title">СЕРТИФИКАТ</div>
+      <div style="font-size:1.1rem; color:#8338EC; font-weight:800;">вручается за блестящие успехи в английском языке</div>
+      <input type="text" class="cert-name-input" placeholder="Впиши имя ученика..." />
+      <p style="font-size:1.05rem; margin:12px 0;">
+        за прохождение праздничного тренажёра по учебнику<br>
+        <b>Spotlight 2 • Module 2 • Unit 6b (стр. 54–55)</b>
+      </p>
+      <div style="font-size:1.35rem; font-weight:900; color:#FB5607; margin:10px 0;">
+        Заработано звёзд: <span id="certStarsFinal">0</span> ⭐
+      </div>
+      <div style="font-size:0.9rem; color:#555; margin-top:14px;">Дата: <span id="certDate"></span> • Fantastic job!</div>
+    </div>
+
+    <div class="no-print" style="text-align:center; margin-top:16px;">
+      <button class="btn btn-primary" id="printCertBtn" onclick="window.print()">🖨️ Распечатать / Сохранить PDF</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  let stars = 0;
+  let targetStars = 150;
+  let cardRewarded = false;
+
+  function addStars(n) {
+    stars += n;
+    document.getElementById('starCount').textContent = stars;
+    playFanfare();
+  }
+
+  function updateThreshold() {
+    targetStars = parseInt(document.getElementById('thresholdSelect').value, 10);
+    document.getElementById('targetStarsLabel').textContent = targetStars;
+    updateCertUI();
+  }
+
+  // --- ОЗВУЧКА ГОЛОСОМ ---
+  function speak(text, rate = 0.92) {
+    if (!('speechSynthesis' in window)) return;
+    window.speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(text);
+    u.lang = 'en-GB';
+    u.rate = rate;
+    u.pitch = 1.12;
+    const voices = window.speechSynthesis.getVoices();
+    const v = voices.find(x => x.lang.includes('en-GB') || x.lang.includes('en-US'));
+    if (v) u.voice = v;
+    window.speechSynthesis.speak(u);
+  }
+  if ('speechSynthesis' in window) {
+    window.speechSynthesis.onvoiceschanged = () => window.speechSynthesis.getVoices();
+  }
+
+  // --- МУЗЫКАЛЬНЫЙ ДВИЖОК (Web Audio API) ---
+  let audioCtx = null;
+  let musicOn = false;
+  let musicInterval = null;
+  let stepIdx = 0;
+
+  function ensureAudio() {
+    if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    if (audioCtx.state === 'suspended') audioCtx.resume();
+  }
+
+  function playNote(freq, dur, type = 'triangle', vol = 0.08) {
+    ensureAudio();
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    osc.type = type;
+    osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+    gain.gain.setValueAtTime(vol, audioCtx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + dur);
+    osc.connect(gain);
+    gain.connect(audioCtx.destination);
+    osc.start();
+    osc.stop(audioCtx.currentTime + dur);
+  }
+
+  function playFanfare() {
+    playNote(523.25, 0.12, 'triangle', 0.13);
+    setTimeout(() => playNote(659.25, 0.12, 'triangle', 0.13), 100);
+    setTimeout(() => playNote(783.99, 0.12, 'triangle', 0.13), 200);
+    setTimeout(() => playNote(1046.5, 0.25, 'triangle', 0.13), 300);
+  }
+
+  function playOops() {
+    playNote(200, 0.25, 'sawtooth', 0.08);
+  }
+
+  // Яркая двухголосная мелодия вечеринки
+  const leadNotes = [
+    523, 659, 784, 659, 880, 784, 659, 587,
+    659, 784, 880, 1046, 880, 784, 659, 0
+  ];
+  const bassNotes = [
+    261, 0, 329, 0, 349, 0, 392, 0,
+    261, 0, 349, 0, 392, 0, 261, 0
+  ];
+
+  function toggleMusic() {
+    ensureAudio();
+    const btn = document.getElementById('musicBtn');
+    if (musicOn) {
+      musicOn = false;
+      clearInterval(musicInterval);
+      btn.textContent = '🎵 Музыка: Выкл';
+      btn.classList.add('off');
+    } else {
+      musicOn = true;
+      btn.textContent = '🎵 Музыка: Вкл';
+      btn.classList.remove('off');
+      musicInterval = setInterval(() => {
+        if (!musicOn) return;
+        const m = leadNotes[stepIdx % leadNotes.length];
+        const b = bassNotes[stepIdx % bassNotes.length];
+        if (m > 0) playNote(m, 0.24, 'triangle', 0.05);
+        if (b > 0) playNote(b, 0.32, 'sine', 0.06);
+        stepIdx++;
+      }, 330);
+    }
+  }
+
+  function playPartySong() {
+    ensureAudio();
+    const riff = [523, 523, 659, 784, 880, 784, 659, 784];
+    riff.forEach((f, i) => setTimeout(() => playNote(f, 0.22, 'triangle', 0.11), i * 210));
+    setTimeout(() => {
+      speak("Hurry, hurry, come and see! Today there's a party, just for me! With burgers, biscuits and bananas too! There's lots to eat for me and you! Pizza, chips and sandwiches! And candles on a cake to make a wish!", 0.92);
+    }, 1800);
+  }
+
+  // --- НАВИГАЦИЯ ---
+  function goHome() {
+    document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+    document.getElementById('menuView').style.display = 'block';
+  }
+  function startGame(n) {
+    document.getElementById('menuView').style.display = 'none';
+    document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+    document.getElementById('game' + n).classList.add('active');
+    if (n === 1) initGame1();
+    if (n === 2) initGame2();
+    if (n === 3) initGame3();
+    if (n === 4) initGame4();
+    if (n === 5) initGame5();
+  }
+  function openModal(id) { document.getElementById(id).classList.add('open'); }
+  function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+
+  // --- ИГРА 1: I like / I don't like ---
+  const g1Items = [
+    { word: 'chips', emoji: '🍟', likes: true, phrase: 'I like chips!' },
+    { word: 'bananas', emoji: '🍌', likes: false, phrase: "I don't like bananas!" },
+    { word: 'burgers', emoji: '🍔', likes: true, phrase: 'I like burgers!' },
+    { word: 'biscuits', emoji: '🍪', likes: false, phrase: "I don't like biscuits!" },
+    { word: 'sandwiches', emoji: '🥪', likes: true, phrase: 'I like sandwiches!' }
+  ];
+  let g1Idx = 0;
+
+  function initGame1() {
+    g1Idx = 0;
+    document.getElementById('g1Feedback').textContent = '';
+    renderG1();
+    playG1Phrase();
+  }
+  function renderG1() {
+    const it = g1Items[g1Idx];
+    document.getElementById('g1Step').textContent = g1Idx + 1;
+    document.getElementById('g1Emoji').textContent = it.emoji;
+    document.getElementById('g1Word').textContent = it.word;
+  }
+  function playG1Phrase() {
+    if (g1Idx < g1Items.length) speak(g1Items[g1Idx].phrase, 0.9);
+  }
+  function playG1PhraseSlow() {
+    if (g1Idx < g1Items.length) speak(g1Items[g1Idx].phrase, 0.65);
+  }
+  function answerG1(userSaysLike) {
+    if (g1Idx >= g1Items.length) return;
+    const it = g1Items[g1Idx];
+    const fb = document.getElementById('g1Feedback');
+    if (userSaysLike === it.likes) {
+      addStars(10);
+      fb.style.color = '#0CA678';
+      fb.textContent = `🎉 Точно! "${it.phrase}"`;
+      g1Idx++;
+      setTimeout(() => {
+        if (g1Idx < g1Items.length) {
+          fb.textContent = '';
+          renderG1();
+          playG1Phrase();
+        } else {
+          fb.textContent = '🏆 Молодец! Ты правильно понял все 5 фраз! (+50 ⭐)';
+        }
+      }, 1100);
+    } else {
+      playOops();
+      fb.style.color = '#FF3366';
+      fb.textContent = '👂 Послушай ещё раз: есть ли там частичка "don't"?';
+    }
+  }
+
+  // --- ИГРА 2: Звуки [tʃ] или [k] ---
+  const phonicsWords = [
+    { word: 'chair', sound: 'ch', emoji: '🪑' },
+    { word: 'candle', sound: 'k', emoji: '🕯️' },
+    { word: 'chips', sound: 'ch', emoji: '🍟' },
+    { word: 'cake', sound: 'k', emoji: '🎂' },
+    { word: 'chocolate', sound: 'ch', emoji: '🍫' },
+    { word: 'cheese', sound: 'ch', emoji: '🧀' }
+  ];
+  let g2Idx = 0;
+
+  function initGame2() {
+    g2Idx = 0;
+    document.getElementById('tags-ch').innerHTML = '';
+    document.getElementById('tags-k').innerHTML = '';
+    document.getElementById('g2Feedback').textContent = '';
+    renderG2();
+    speakG2Current();
+  }
+  function renderG2() {
+    if (g2Idx < phonicsWords.length) {
+      const it = phonicsWords[g2Idx];
+      document.getElementById('g2Emoji').textContent = it.emoji;
+      document.getElementById('g2Word').textContent = it.word;
+    } else {
+      document.getElementById('g2Emoji').textContent = '🏆';
+      document.getElementById('g2Word').textContent = 'Все слова на месте!';
+    }
+  }
+  function speakG2Current() {
+    if (g2Idx < phonicsWords.length) speak(phonicsWords[g2Idx].word, 0.85);
+  }
+  function sortPhonics(chosenSound) {
+    if (g2Idx >= phonicsWords.length) return;
+    const it = phonicsWords[g2Idx];
+    const fb = document.getElementById('g2Feedback');
+    if (chosenSound === it.sound) {
+      addStars(10);
+      const tag = document.createElement('span');
+      tag.className = 'tag-pill';
+      tag.textContent = `${it.emoji} ${it.word}`;
+      document.getElementById('tags-' + chosenSound).appendChild(tag);
+      fb.style.color = '#0CA678';
+      fb.textContent = `✅ Верно! Слово "${it.word}" идёт в корзинку [${chosenSound === 'ch' ? 'tʃ' : 'k'}]!`;
+      g2Idx++;
+      renderG2();
+      if (g2Idx < phonicsWords.length) {
+        setTimeout(speakG2Current, 500);
+      } else {
+        fb.textContent = '🎉 Супер! Вся таблица со страницы 54 заполнена верно! (+60 ⭐)';
+      }
+    } else {
+      playOops();
+      speak(it.word, 0.75);
+      fb.style.color = '#FF3366';
+      fb.textContent = `🤔 Прислушайся: в слове "${it.word}" слышится звук [${it.sound === 'ch' ? 'tʃ' : 'k'}]!`;
+    }
+  }
+
+  // --- ИГРА 3: Открытка другу ---
+  const penPals = ['Jane', 'Sally', 'Helen', 'Emma', 'Bill', 'John', 'Peter', 'Nick'];
+  let selectedFriend = 'Jane';
+
+  function initGame3() {
+    const box = document.getElementById('friendChips');
+    box.innerHTML = '';
+    penPals.forEach(name => {
+      const sp = document.createElement('span');
+      sp.className = 'name-chip' + (name === selectedFriend ? ' active' : '');
+      sp.textContent = name;
+      sp.onclick = () => {
+        box.querySelectorAll('.name-chip').forEach(x => x.classList.remove('active'));
+        sp.classList.add('active');
+        selectedFriend = name;
+        updateCardPreview();
+        speak(name);
+      };
+      box.appendChild(sp);
+    });
+    updateCardPreview();
+  }
+  function setCardDecor(emojis, el) {
+    document.querySelectorAll('#decorChips .name-chip').forEach(x => x.classList.remove('active'));
+    el.classList.add('active');
+    document.getElementById('cardDecorShow').textContent = emojis;
+  }
+  function updateCardPreview() {
+    document.getElementById('cardTo').textContent = selectedFriend;
+    const sender = document.getElementById('senderInput').value.trim() || 'Friend';
+    document.getElementById('cardFrom').textContent = sender;
+  }
+  function speakPostcard() {
+    const sender = document.getElementById('senderInput').value.trim() || 'Friend';
+    speak(`To ${selectedFriend}. Happy Birthday! From ${sender}.`, 0.9);
+  }
+  function finishPostcard() {
+    speakPostcard();
+    const fb = document.getElementById('g3Feedback');
+    fb.style.color = '#0CA678';
+    if (!cardRewarded) {
+      cardRewarded = true;
+      addStars(40);
+      fb.textContent = '💌 Красивая открытка готова и озвучена! (+40 ⭐)';
+    } else {
+      playFanfare();
+      fb.textContent = '💌 Открытка обновлена и озвучена!';
+    }
+  }
+
+  // --- ИГРА 4: Песенка ---
+  const songOrder = ['burgers', 'biscuits', 'bananas', 'chips', 'sandwiches'];
+  let g4Step = 0;
+
+  function initGame4() {
+    g4Step = 0;
+    for (let i = 0; i < 5; i++) document.getElementById('sBlank' + i).textContent = '___';
+    document.getElementById('g4Feedback').textContent = '';
+    const bank = document.getElementById('g4Bank');
+    bank.innerHTML = '';
+    const shuffled = [...songOrder].sort(() => Math.random() - 0.5);
+    shuffled.forEach(w => {
+      const b = document.createElement('button');
+      b.className = 'chip';
+      b.textContent = w;
+      b.onclick = () => {
+        if (w === songOrder[g4Step]) {
+          document.getElementById('sBlank' + g4Step).textContent = w;
+          b.classList.add('used');
+          speak(w);
+          addStars(10);
+          g4Step++;
+          if (g4Step === 5) {
+            document.getElementById('g4Feedback').style.color = '#0CA678';
+            document.getElementById('g4Feedback').textContent = '🎶 Ура! Песенка собрана! Споём вместе! (+50 ⭐)';
+            setTimeout(playPartySong, 600);
+          }
+        } else {
+          playOops();
+          document.getElementById('g4Feedback').style.color = '#FF3366';
+          document.getElementById('g4Feedback').textContent = '❌ Посмотри в текст песни на стр. 55 — здесь другое слово!';
+        }
+      };
+      bank.appendChild(b);
+    });
+  }
+
+  // --- ИГРА 5: Что любит Лулу? ---
+  const luluQuestions = [
+    { q: 'Does she like chocolate cake?', emoji: '🎂', ans: true },
+    { q: 'Does she like bananas?', emoji: '🍌', ans: false },
+    { q: 'Does she like pizza?', emoji: '🍕', ans: true },
+    { q: 'Does she like ice cream?', emoji: '🍦', ans: true },
+    { q: 'Does she like cheese?', emoji: '🧀', ans: false }
+  ];
+  let g5Idx = 0;
+
+  function initGame5() {
+    g5Idx = 0;
+    document.getElementById('g5Feedback').textContent = '';
+    renderG5();
+    speakG5Question();
+  }
+  function renderG5() {
+    const it = luluQuestions[g5Idx];
+    document.getElementById('g5Emoji').textContent = it.emoji;
+    document.getElementById('g5Question').textContent = it.q;
+  }
+  function speakG5Question() {
+    if (g5Idx < luluQuestions.length) speak(luluQuestions[g5Idx].q, 0.9);
+  }
+  function answerG5(userAns) {
+    if (g5Idx >= luluQuestions.length) return;
+    const it = luluQuestions[g5Idx];
+    const fb = document.getElementById('g5Feedback');
+    if (userAns === it.ans) {
+      const reply = it.ans ? 'Yes, she does.' : "No, she doesn't.";
+      speak(reply, 0.9);
+      addStars(10);
+      fb.style.color = '#0CA678';
+      fb.textContent = `🌟 Верно! ${reply}`;
+      g5Idx++;
+      setTimeout(() => {
+        if (g5Idx < luluQuestions.length) {
+          fb.textContent = '';
+          renderG5();
+          speakG5Question();
+        } else {
+          fb.textContent = '🏆 Отлично! Ты знаешь всё о вкусах Лулу! (+50 ⭐)';
+        }
+      }, 1200);
+    } else {
+      playOops();
+      fb.style.color = '#FF3366';
+      fb.textContent = '🤔 Подумай ещё раз, что было на праздничном столе у Лулу!';
+    }
+  }
+
+  // --- СЕРТИФИКАТ ---
+  function openCertModal() {
+    document.getElementById('certDate').textContent = new Date().toLocaleDateString('ru-RU');
+    updateCertUI();
+    openModal('certModal');
+  }
+  function updateCertUI() {
+    document.getElementById('certStarsFinal').textContent = stars;
+    const pct = Math.min(100, Math.round((stars / targetStars) * 100));
+    document.getElementById('certProgress').style.width = pct + '%';
+    const status = document.getElementById('certStatusText');
+    const btn = document.getElementById('printCertBtn');
+    if (stars >= targetStars) {
+      status.style.color = '#0CA678';
+      status.textContent = `🎉 Поздравляем! Цель достигнута (${stars} из ${targetStars} ⭐)!`;
+      btn.disabled = false;
+      btn.style.opacity = '1';
+    } else {
+      status.style.color = '#FF3366';
+      status.textContent = `🔒 Набери ещё ${targetStars - stars} ⭐, чтобы открыть печать сертификата!`;
+      btn.disabled = true;
+      btn.style.opacity = '0.5';
+    }
+  }
+</script>
+</body>
+</html>
